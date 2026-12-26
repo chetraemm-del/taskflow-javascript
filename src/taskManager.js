@@ -31,3 +31,8 @@ export function groupTasksByStatus(tasks) {
   });
   return grouped;
 }
+export function updateTaskPriority(tasks, taskId, newPriority) {
+  return tasks.map((task) =>
+    task.id === taskId ? { ...task, priority: newPriority } : task
+  );
+}
